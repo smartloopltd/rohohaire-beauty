@@ -31,18 +31,17 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[0.7rem] font-medium tracking-[0.08em] text-ivory/70 transition-colors hover:text-champagne"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="hidden items-center lg:flex">
+          <div className="flex items-center gap-8">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-[0.7rem] font-medium tracking-[0.08em] text-ivory/70 transition-colors hover:text-champagne"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
           <div
             aria-label="Select language"
             className="flex items-center gap-1 text-[0.65rem] font-semibold tracking-widest"
