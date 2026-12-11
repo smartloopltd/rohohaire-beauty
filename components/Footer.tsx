@@ -11,7 +11,7 @@ const googleReviewsUrl =
 export function Footer() {
   const { t } = useLanguage();
   return (
-    <footer id="ubicacion" className="border-t border-white/[0.08] bg-[#100f0e]">
+    <footer className="border-t border-white/[0.08] bg-[#100f0e]">
       <div className="section-wrap py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr_1fr_1fr] lg:gap-8">
           <div>
