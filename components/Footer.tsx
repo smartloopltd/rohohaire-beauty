@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 import { useLanguage } from "./LanguageProvider";
 
 const mapsUrl =
@@ -59,6 +60,13 @@ export function Footer() {
               <Phone size={14} className="text-champagne" />
               +34 689 84 36 42
             </a>
+            <a
+              href="mailto:rohovalencia@gmail.com"
+              className="mt-3 flex items-center gap-3 text-xs text-ivory/65 transition-colors hover:text-champagne"
+            >
+              <Mail size={14} className="text-champagne" />
+              rohovalencia@gmail.com
+            </a>
           </div>
 
           <div>
@@ -90,10 +98,20 @@ export function Footer() {
           <p className="text-[0.6rem] tracking-wide text-ivory/35">
             ROHO Hair & Beauty · {t("footerNote")}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <span className="text-[0.57rem] uppercase tracking-[0.15em] text-ivory/35">{t("connect")}</span>
             <a href="https://wa.me/34689843642" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="text-ivory/60 transition-colors hover:text-champagne">
               <MessageCircle size={16} strokeWidth={1.6} />
+            </a>
+            <a
+              href="https://www.instagram.com/rohohairnbeauty/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram @rohohairnbeauty"
+              className="inline-flex items-center gap-2 text-xs text-ivory/60 transition-colors hover:text-champagne"
+            >
+              <SiInstagram size={16} />
+              @rohohairnbeauty
             </a>
             <a href={googleReviewsUrl} target="_blank" rel="noreferrer" aria-label={t("googleReviewsAria")} className="text-ivory/60 transition-colors hover:text-champagne">
               <MapPin size={16} strokeWidth={1.6} />
