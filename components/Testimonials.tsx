@@ -34,17 +34,27 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {highlights.map(({ title, text, icon: Icon }) => (
-            <article
-              key={title}
-              className="flex min-h-[245px] flex-col border border-white/[0.08] bg-charcoal p-6 sm:p-7"
-            >
-              <Icon size={20} strokeWidth={1.4} className="text-champagne/80" />
-              <h3 className="mt-6 font-serif text-2xl text-ivory">{t(title)}</h3>
-              <p className="mt-3 text-xs leading-6 text-taupe">{t(text)}</p>
-            </article>
-          ))}
+        <div className="testimonial-marquee mt-12">
+          <div className="testimonial-track">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                className="testimonial-group"
+                aria-hidden={copy === 1 ? true : undefined}
+              >
+                {highlights.map(({ title, text, icon: Icon }) => (
+                  <article
+                    key={`${copy}-${title}`}
+                    className="testimonial-card flex min-h-[245px] flex-col border border-white/[0.08] bg-charcoal p-6 sm:p-7"
+                  >
+                    <Icon size={20} strokeWidth={1.4} className="text-champagne/80" />
+                    <h3 className="mt-6 font-serif text-2xl text-ivory">{t(title)}</h3>
+                    <p className="mt-3 text-xs leading-6 text-taupe">{t(text)}</p>
+                  </article>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="mt-8 text-center">
           <a

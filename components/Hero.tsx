@@ -1,30 +1,18 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Clock3, MapPin, Star } from "lucide-react";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Clock3,
+  MapPin,
+  MessageCircle,
+  Star,
+} from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-
-const heroSlides = [
-  { name: "Salon interior", image: "/images/hero/salon-interior.jpg" },
-  { name: "Hair styling", image: "/images/hero/hair-styling.jpg" },
-  { name: "Barber cut", image: "/images/hero/barber-cut.jpg" },
-];
 
 export function Hero() {
   const { t } = useLanguage();
-  const [activeSlide, setActiveSlide] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    const intervalId = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 6500);
-
-    return () => window.clearInterval(intervalId);
-  }, [shouldReduceMotion]);
 
   return (
     <section
@@ -32,17 +20,15 @@ export function Hero() {
       className="hero-image relative flex min-h-[760px] items-center overflow-hidden pt-20 sm:min-h-[820px]"
     >
       <div aria-hidden="true" className="absolute inset-0">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={heroSlides[activeSlide].image}
-            className={`hero-slide hero-slide--${activeSlide} absolute inset-0`}
-            style={{ backgroundImage: `url("${heroSlides[activeSlide].image}")` }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.9 }}
-          />
-        </AnimatePresence>
+        <video
+          className="h-full w-full object-cover"
+          src="/images/hero/salon-coloring.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
       </div>
       <div aria-hidden="true" className="hero-overlay" />
 
@@ -79,19 +65,14 @@ export function Hero() {
               href="https://wa.me/34689843642"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 bg-champagne px-6 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-obsidian transition-colors hover:bg-champagne-light"
+              className="group relative inline-flex min-h-14 items-center justify-center gap-3 overflow-hidden border border-champagne-light/70 bg-gradient-to-br from-champagne-light via-champagne to-[#a98961] px-7 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-obsidian shadow-[0_8px_28px_rgba(200,169,126,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(200,169,126,0.32)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-light"
             >
+              <MessageCircle size={16} strokeWidth={1.8} />
               {t("whatsappBooking")}
-              <ArrowUpRight size={15} />
-            </a>
-            <a
-              href="https://booksy.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 border border-ivory/30 px-6 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-ivory transition-colors hover:border-champagne hover:text-champagne"
-            >
-              {t("onlineBooking")}
-              <ArrowUpRight size={15} />
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
           </div>
         </motion.div>
@@ -105,26 +86,6 @@ export function Hero() {
             {t("heroTagline")}
           </p>
         </motion.div>
-      </div>
-
-      <div
-        aria-label="Hero images"
-        className="absolute bottom-[15.5rem] right-8 z-20 flex gap-2 sm:bottom-28 sm:right-[max(1.5rem,calc((100vw-76rem)/2))]"
-      >
-        {heroSlides.map((slide, index) => (
-          <button
-            key={slide.image}
-            type="button"
-            aria-label={`Show ${slide.name} image`}
-            aria-pressed={activeSlide === index}
-            onClick={() => setActiveSlide(index)}
-            className={`h-2 transition-all ${
-              activeSlide === index
-                ? "w-7 bg-champagne"
-                : "w-2 bg-ivory/50 hover:bg-ivory"
-            }`}
-          />
-        ))}
       </div>
 
       <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-obsidian/35 backdrop-blur-sm">
