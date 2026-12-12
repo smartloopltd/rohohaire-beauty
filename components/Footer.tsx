@@ -15,11 +15,11 @@ export function Footer() {
       <div className="section-wrap py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr_1fr_1fr] lg:gap-8">
           <div>
-            <a href="#inicio" className="inline-flex flex-col leading-none">
+            <a href="#inicio" className="inline-flex flex-col items-center leading-none">
               <span className="font-serif text-4xl font-semibold tracking-[0.18em] text-ivory">
                 ROHO
               </span>
-              <span className="mt-1 text-[0.49rem] font-medium tracking-[0.3em] text-champagne">
+              <span className="mt-1 -translate-x-1 text-[0.46rem] font-medium tracking-[0.26em] text-champagne">
                 HAIR & BEAUTY
               </span>
             </a>

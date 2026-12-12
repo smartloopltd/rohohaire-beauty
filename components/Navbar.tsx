@@ -41,11 +41,11 @@ export function Navbar() {
         aria-label={t("mainNav")}
         className="section-wrap flex h-[76px] items-center justify-between"
       >
-        <a href="#inicio" className="group flex flex-col leading-none">
+        <a href="#inicio" className="group flex flex-col items-center leading-none">
           <span className="font-serif text-[1.9rem] font-semibold tracking-[0.18em] text-ivory">
             ROHO
           </span>
-          <span className="mt-1 text-[0.48rem] font-medium tracking-[0.3em] text-champagne">
+          <span className="mt-1 -translate-x-1 text-[0.45rem] font-medium tracking-[0.26em] text-champagne">
             HAIR & BEAUTY
           </span>
         </a>
