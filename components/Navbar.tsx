@@ -1,9 +1,29 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import { useTheme } from "./ThemeProvider";
+
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
+  const label = theme === "dark" ? t("switchToLight") : t("switchToDark");
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={theme === "light"}
+      title={label}
+      onClick={toggleTheme}
+      className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-ivory transition-colors hover:border-champagne hover:text-champagne"
+    >
+      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
+}
 
 export function Navbar() {
   const { language, setLanguage, t } = useLanguage();
@@ -60,17 +80,21 @@ export function Navbar() {
               </span>
             ))}
           </div>
+          <ThemeToggleButton />
         </div>
 
-        <button
-          type="button"
-          aria-label={menuOpen ? t("closeMenu") : t("mobileMenu")}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-          className="p-2 text-champagne lg:hidden"
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggleButton />
+          <button
+            type="button"
+            aria-label={menuOpen ? t("closeMenu") : t("mobileMenu")}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="p-2 text-champagne"
+          >
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>

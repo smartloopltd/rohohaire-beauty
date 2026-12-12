@@ -5,15 +5,38 @@
   --foreground: #f7f4ef;
 }
 
-@theme inline {
+@theme {
   --color-obsidian: #0d0c0b;
   --color-charcoal: #171513;
   --color-champagne: #c8a97e;
   --color-champagne-light: #e2cca8;
   --color-ivory: #f7f4ef;
   --color-taupe: #9c948a;
+  --color-ink: #171513;
+  --color-image-overlay: #0d0c0b;
+  --color-image-foreground: #f7f4ef;
+}
+
+@theme inline {
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-jakarta);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #171513;
+  --color-obsidian: #ffffff;
+  --color-charcoal: #f3f0eb;
+  --color-champagne: #8b6736;
+  --color-champagne-light: #73552d;
+  --color-ivory: #171513;
+  --color-taupe: #625d56;
+  --color-white: #171513;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -30,6 +53,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
   font-weight: 300;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
@@ -59,6 +83,14 @@ body {
   background-color: #0d0c0b;
 }
 
+.hero-image {
+  --color-obsidian: #0d0c0b;
+  --color-ivory: #f7f4ef;
+  --color-white: #fff;
+  --color-champagne: #c8a97e;
+  --color-champagne-light: #e2cca8;
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -79,6 +111,12 @@ body {
   background-image:
     linear-gradient(90deg, rgba(13, 12, 11, 0.96) 0%, rgba(13, 12, 11, 0.82) 38%, rgba(13, 12, 11, 0.48) 68%, rgba(13, 12, 11, 0.16) 100%),
     linear-gradient(0deg, rgba(13, 12, 11, 0.48), transparent 30%);
+}
+
+:root[data-theme="light"] .location-map-overlay {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 38%, rgba(255, 255, 255, 0.48) 68%, rgba(255, 255, 255, 0.16) 100%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.48), transparent 30%);
 }
 
 .editorial-image {
@@ -165,5 +203,11 @@ body {
     background-image:
       linear-gradient(90deg, rgba(13, 12, 11, 0.93), rgba(13, 12, 11, 0.72) 58%, rgba(13, 12, 11, 0.46)),
       linear-gradient(0deg, rgba(13, 12, 11, 0.52), transparent 34%);
+  }
+
+  :root[data-theme="light"] .location-map-overlay {
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.72) 58%, rgba(255, 255, 255, 0.46)),
+      linear-gradient(0deg, rgba(255, 255, 255, 0.52), transparent 34%);
   }
 }

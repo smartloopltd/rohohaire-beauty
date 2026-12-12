@@ -223,7 +223,7 @@ export function ServicesMenu() {
               role="tab"
               aria-selected={category === item.id}
               onClick={() => setCategory(item.id)}
-              className={`border px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-6 ${category === item.id ? "border-champagne bg-champagne text-obsidian" : "border-white/15 text-ivory/60 hover:border-champagne/60 hover:text-champagne"}`}
+              className={`border px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-6 ${category === item.id ? "border-champagne bg-champagne text-ink" : "border-white/15 text-ivory/60 hover:border-champagne/60 hover:text-champagne"}`}
             >
               {t(item.key)}
             </button>
@@ -262,13 +262,13 @@ export function ServicesMenu() {
                       aria-label={t(service.title)}
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-image-overlay/70 via-transparent to-image-overlay/10" />
                   {service.tag && (
                     <span className="absolute left-4 top-4 border border-champagne/55 bg-obsidian/70 px-2.5 py-1.5 text-[0.52rem] font-semibold tracking-[0.18em] text-champagne backdrop-blur-sm">
                       {t(service.tag)}
                     </span>
                   )}
-                  <span className="absolute bottom-4 right-4 font-serif text-lg text-ivory">
+                  <span className="absolute bottom-4 right-4 font-serif text-lg text-image-foreground">
                     {t("askPrice")}
                   </span>
                 </div>
@@ -320,8 +320,8 @@ export function ServicesMenu() {
                     aria-label={t(visual.title)}
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/10" />
-                <span className="absolute bottom-4 right-4 font-serif text-lg text-ivory">
+                <div className="absolute inset-0 bg-gradient-to-t from-image-overlay/70 via-transparent to-image-overlay/10" />
+                <span className="absolute bottom-4 right-4 font-serif text-lg text-image-foreground">
                   {t("askPrice")}
                 </span>
               </div>

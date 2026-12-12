@@ -132,6 +132,8 @@ const translations = {
     salonLabel: "Peluquería & belleza",
     mobileMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
+    switchToLight: "Cambiar a modo claro",
+    switchToDark: "Cambiar a modo oscuro",
   },
   en: {
     mainNav: "Main navigation",
@@ -260,6 +262,8 @@ const translations = {
     salonLabel: "Hair & beauty",
     mobileMenu: "Open menu",
     closeMenu: "Close menu",
+    switchToLight: "Switch to light mode",
+    switchToDark: "Switch to dark mode",
   },
 } as const;
 

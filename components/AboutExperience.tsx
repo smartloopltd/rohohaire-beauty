@@ -13,7 +13,7 @@ export function AboutExperience() {
   ];
 
   return (
-    <section id="salon" className="bg-[#12110f] py-24 sm:py-32">
+    <section id="salon" className="bg-charcoal py-24 sm:py-32">
       <div className="section-wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="relative mx-auto w-full max-w-[500px]">
           <div className="editorial-image aspect-[0.88] w-full" role="img" aria-label={t("salonImageLabel")} />

@@ -47,7 +47,7 @@ export function LocationMap() {
               onClick={() => setMapType("road")}
               className={`inline-flex min-h-10 items-center gap-1.5 px-2.5 text-xs transition-colors sm:px-3 ${
                 mapType === "road"
-                  ? "bg-champagne text-obsidian"
+                  ? "bg-champagne text-ink"
                   : "text-ivory/75 hover:text-ivory"
               }`}
             >
@@ -60,7 +60,7 @@ export function LocationMap() {
               onClick={() => setMapType("satellite")}
               className={`inline-flex min-h-10 items-center gap-1.5 px-2.5 text-xs transition-colors sm:px-3 ${
                 mapType === "satellite"
-                  ? "bg-champagne text-obsidian"
+                  ? "bg-champagne text-ink"
                   : "text-ivory/75 hover:text-ivory"
               }`}
             >
@@ -77,7 +77,7 @@ export function LocationMap() {
             href={mapsUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex min-h-12 max-w-[calc(100%-4.75rem)] items-center gap-2 bg-champagne px-3 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-obsidian transition-colors hover:bg-champagne-light sm:max-w-none sm:gap-3 sm:px-6 sm:text-[0.68rem]"
+            className="mt-8 inline-flex min-h-12 max-w-[calc(100%-4.75rem)] items-center gap-2 bg-champagne px-3 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-champagne-light sm:max-w-none sm:gap-3 sm:px-6 sm:text-[0.68rem]"
           >
             {t("getDirections")}
             <ArrowUpRight size={15} />
