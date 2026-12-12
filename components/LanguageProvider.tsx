@@ -19,8 +19,6 @@ const translations = {
     heroLineOne: "Tu belleza,",
     heroLineTwo: "en su mejor",
     heroLineThree: "versión.",
-    heroDescription:
-      "Arte capilar de autor en el corazón de Ruzafa. Un espacio para cuidarte, expresarte y sentirte en casa.",
     heroTagline: "Arte capilar de autor en el corazón de Ruzafa",
     whatsappBooking: "Reservar por WhatsApp",
     onlineBooking: "Agenda online",
@@ -149,8 +147,6 @@ const translations = {
     heroLineOne: "Your beauty,",
     heroLineTwo: "in its best",
     heroLineThree: "light.",
-    heroDescription:
-      "Bespoke hair artistry in the heart of Ruzafa. A space to feel cared for, express yourself, and feel at home.",
     heroTagline: "Bespoke hair artistry in the heart of Ruzafa",
     whatsappBooking: "Book via WhatsApp",
     onlineBooking: "Book online",

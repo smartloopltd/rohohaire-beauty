@@ -57,10 +57,7 @@ export function Hero() {
             <br />
             {t("heroLineThree")}
           </h1>
-          <p className="mt-8 max-w-[440px] text-sm leading-7 text-ivory/65 sm:text-[0.94rem]">
-            {t("heroDescription")}
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="https://wa.me/34689843642"
               target="_blank"

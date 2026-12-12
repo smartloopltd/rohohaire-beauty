@@ -18,16 +18,19 @@ const serviceVisuals = [
     type: "video",
     src: "/images/hero/salon-coloring.mp4",
     title: "serviceHighlights",
+    description: "serviceHighlightsText",
   },
   {
     type: "image",
     src: "/images/hero/hair-styling.jpg",
     title: "serviceStyling",
+    description: "serviceStylingText",
   },
   {
     type: "image",
     src: "/images/hero/barber-cut.jpg",
     title: "serviceBarber",
+    description: "serviceBarberText",
   },
 ] as const;
 
@@ -285,50 +288,60 @@ export function ServicesMenu() {
                     {t("bookService")}
                     <ArrowUpRight size={13} />
                   </a>
-                  <a
-                    href="https://booksy.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ml-4 inline-flex items-center gap-2 border-b border-white/25 pb-1.5 text-[0.59rem] font-semibold uppercase tracking-[0.13em] text-ivory/65 transition-colors hover:border-champagne-light hover:text-champagne-light"
-                  >
-                    {t("onlineBooking")}
-                    <ArrowUpRight size={13} />
-                  </a>
                 </div>
               </motion.article>
             ))}
           </AnimatePresence>
         </div>
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {serviceVisuals.map((visual) => (
             <article
               key={visual.src}
-              className="group relative aspect-[4/3] overflow-hidden border border-white/[0.08] bg-charcoal"
+              className="service-card group overflow-hidden border border-white/[0.08] bg-charcoal"
             >
-              {visual.type === "video" ? (
-                <video
-                  className="service-image absolute inset-0 h-full w-full object-cover"
-                  src={visual.src}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-hidden="true"
-                />
-              ) : (
-                <div
-                  className="service-image absolute inset-0"
-                  style={{ backgroundImage: `url("${visual.src}")` }}
-                  role="img"
-                  aria-label={t(visual.title)}
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-              <h3 className="absolute bottom-5 left-5 font-serif text-2xl text-ivory">
-                {t(visual.title)}
-              </h3>
+              <div className="relative h-56 overflow-hidden">
+                {visual.type === "video" ? (
+                  <video
+                    className="service-image absolute inset-0 h-full w-full object-cover"
+                    src={visual.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <div
+                    className="service-image absolute inset-0"
+                    style={{ backgroundImage: `url("${visual.src}")` }}
+                    role="img"
+                    aria-label={t(visual.title)}
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/10" />
+                <span className="absolute bottom-4 right-4 font-serif text-lg text-ivory">
+                  {t("askPrice")}
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="font-serif text-[1.55rem] leading-tight text-ivory">
+                  {t(visual.title)}
+                </h3>
+                <p className="mt-2 min-h-12 text-xs leading-6 text-taupe">
+                  {t(visual.description)}
+                </p>
+                <a
+                  href={`https://wa.me/34689843642?text=${encodeURIComponent(`${t("whatsappServicePrefix")} ${t(visual.title)}`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 border-b border-champagne/55 pb-1.5 text-[0.59rem] font-semibold uppercase tracking-[0.13em] text-champagne transition-colors hover:border-champagne-light hover:text-champagne-light"
+                >
+                  {t("bookService")}
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
             </article>
           ))}
         </div>
